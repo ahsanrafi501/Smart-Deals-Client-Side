@@ -1,0 +1,11 @@
+@import "tailwindcss";
+ @plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+  themes: light --default;
+ }
+
+ @layer components {
+  .btn-primary {
+    @apply text-white border-0 bg-gradient-to-r from-[#632EE3] to-[#9F62F2];
+  }
+}

@@ -1,0 +1,65 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+import "./index.css";
+import App from "./App.jsx";
+import RootLayout from "./Layout/RootLayout.jsx";
+import AllProducts from "./Components/AllProducts/AllProducts.jsx";
+import AuthProvider from "./AuthProvider/AuthProvider.jsx";
+import Register from "./Components/Register/Register.jsx";
+import MyProducts from "./Components/MyProducts/MyProducts.jsx";
+import MyBids from "./Components/MyBids/MyBids.jsx";
+import PrivateRoute from "./Routes/PrivateRoute.jsx";
+import Home from "./Components/Home/Home.jsx";
+import ProductDetails from "./Components/ProductDetails/ProductDetails.jsx";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: RootLayout,
+    children: [
+      {
+        index: true,
+        Component: Home
+      },
+      {
+        path: "/allProducts",
+        Component: AllProducts,
+      },
+      {
+        path: "/register",
+        Component: Register,
+      },
+      {
+        path: "/my-products",
+        element: (
+          <PrivateRoute>
+            <MyProducts></MyProducts>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/my-bids",
+        element: (
+          <PrivateRoute>
+            <MyBids></MyBids>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: 'product-details/:id',
+        loader: ({params}) =>fetch(`http://localhost:3000/products/${params.id}`),
+        Component: ProductDetails,
+      }
+    ],
+  },
+]);
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <AuthProvider>
+      <RouterProvider router={router} />,
+    </AuthProvider>
+  </StrictMode>
+);
